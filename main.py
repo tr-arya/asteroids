@@ -1,4 +1,6 @@
 import pygame
+import sys
+
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -33,11 +35,22 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-        # Render the screen
+        # Empty screen
         screen.fill((0, 0, 0))
+
+        # Update object positions
         updatable.update(dt)
+
+        # Check for collisions
+        for asteroid in asteroids:
+            if asteroid.collision(player):
+                sys.exit("Game over!")
+
+        # Draw objects
         for drawing in drawable:
             drawing.draw(screen)
+
+        # Populate screen
         pygame.display.flip()
 
         # Delta time update
